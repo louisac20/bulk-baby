@@ -10,11 +10,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-CK3wtja8.js"></script>
+    <script type="module" crossorigin src="./assets/index-BZSKcing.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-C1YPkgX1.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BYWFw391.css">
   </head>
   <body>
     <div id="game"></div>
@@ -22,9 +22,20 @@
     <div id="hud">
       <div class="hud-top">
         <p id="hud-targets" class="hud-pill"></p>
-        <button id="account-button" class="hud-pill account-button" type="button" hidden></button>
+        <button id="account-button" class="hud-pill hud-button" type="button" hidden></button>
       </div>
-      <p id="hud-hint" class="hud-pill"></p>
+      <div class="hud-bottom">
+        <button
+          id="exit-button"
+          class="hud-pill hud-button"
+          type="button"
+          aria-label="Leave the building"
+          hidden
+        >
+          Exit
+        </button>
+        <p id="hud-hint" class="hud-pill"></p>
+      </div>
     </div>
 
     <div id="account-overlay" class="overlay" hidden>
