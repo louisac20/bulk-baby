@@ -10,7 +10,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-0Lh4lfBs.js"></script>
+    <script type="module" crossorigin src="./assets/index-Dio_tll-.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
@@ -174,6 +174,82 @@
         <p id="progress-empty" class="hint" hidden></p>
         <div id="progress-charts"></div>
         <button type="button" id="progress-close" class="secondary">Back to the lab</button>
+      </div>
+    </div>
+
+    <div id="court-overlay" class="overlay" hidden>
+      <div
+        id="court-panel"
+        class="panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="court-title"
+        tabindex="-1"
+      >
+        <h2 id="court-title">Sports Court</h2>
+        <p class="hint">
+          Log what the Gym doesn't cover: sports, games, and today's steps. What they burn is added
+          to today's food target.
+        </p>
+        <p id="court-burn" class="last-time"></p>
+
+        <section aria-labelledby="court-activity-title">
+          <h3 id="court-activity-title">Sports and activities</h3>
+          <form id="activity-form" novalidate>
+            <label for="activity-choice">What did you do?</label>
+            <select id="activity-choice" aria-describedby="error-activity"></select>
+            <p class="error" id="error-activity"></p>
+            <div id="activity-other" hidden>
+              <label for="activity-name">What was it?</label>
+              <input
+                id="activity-name"
+                type="text"
+                maxlength="60"
+                placeholder="e.g. Rowing on a lake"
+                aria-describedby="error-activity-name"
+              />
+              <label for="activity-effort">How hard was it?</label>
+              <select id="activity-effort" aria-describedby="error-activity-name"></select>
+              <p class="error" id="error-activity-name"></p>
+            </div>
+            <label for="activity-minutes">Minutes</label>
+            <input
+              id="activity-minutes"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              max="600"
+              aria-describedby="error-activity-minutes"
+            />
+            <p class="error" id="error-activity-minutes"></p>
+            <button type="submit" class="primary">Log it</button>
+          </form>
+          <p id="activity-status" class="status" role="status"></p>
+          <p id="activity-empty" class="hint">No activities logged yet today.</p>
+          <ul id="activity-list" class="log-list"></ul>
+        </section>
+
+        <section aria-labelledby="court-steps-title">
+          <h3 id="court-steps-title">Steps today</h3>
+          <p class="hint">From your phone's health app or a watch.</p>
+          <form id="steps-form" class="search-row" novalidate>
+            <label for="steps-count" class="visually-hidden">Today's steps</label>
+            <input
+              id="steps-count"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="100000"
+              placeholder="Today's steps"
+              aria-describedby="error-steps"
+            />
+            <button type="submit" class="primary">Save</button>
+          </form>
+          <p class="error" id="error-steps"></p>
+          <p id="steps-status" class="status" role="status"></p>
+        </section>
+
+        <button type="button" id="court-close" class="secondary">Back to town</button>
       </div>
     </div>
 
