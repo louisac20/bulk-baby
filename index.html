@@ -10,11 +10,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-DJBK4Sti.js"></script>
+    <script type="module" crossorigin src="./assets/index-Dni-lrp6.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BosC2iZ1.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Cmd2C3f7.css">
   </head>
   <body>
     <div id="game"></div>
@@ -706,6 +706,98 @@
         </section>
 
         <button type="button" id="treadmill-close" class="secondary">Back to the gym</button>
+      </div>
+    </div>
+
+    <div id="prep-overlay" class="overlay" hidden>
+      <div
+        id="prep-panel"
+        class="panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="prep-title"
+        tabindex="-1"
+      >
+        <h2 id="prep-title">Meal Prep</h2>
+        <p class="hint">
+          Cooking in bulk? Save the recipe once, with everything that went in and how many portions
+          it makes. Then log a portion here, or from Eat again at the stove, with one tap.
+        </p>
+
+        <section aria-labelledby="prep-recipes-title">
+          <h3 id="prep-recipes-title">Your recipes</h3>
+          <p id="prep-empty" class="hint">No recipes yet. Make your first one below.</p>
+          <ul id="prep-recipes" class="log-list"></ul>
+          <p id="prep-status" class="status" role="status"></p>
+        </section>
+
+        <details id="prep-new">
+          <summary>New recipe</summary>
+          <form id="recipe-form" novalidate>
+            <label for="recipe-name">Recipe name</label>
+            <input
+              id="recipe-name"
+              type="text"
+              maxlength="60"
+              placeholder="e.g. Chicken & rice"
+              aria-describedby="error-recipe-name"
+            />
+            <p class="error" id="error-recipe-name"></p>
+            <label for="recipe-portions">How many portions does it make?</label>
+            <input
+              id="recipe-portions"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              max="50"
+              aria-describedby="error-recipe-portions"
+            />
+            <p class="error" id="error-recipe-portions"></p>
+          </form>
+
+          <h4 class="ingredients-title">Ingredients</h4>
+          <p id="recipe-no-ingredients" class="hint">
+            Search for each ingredient, or scan its barcode, and say how much went in.
+          </p>
+          <ul id="recipe-ingredients" class="log-list"></ul>
+          <p id="recipe-total" class="portion-preview"></p>
+
+          <form id="ingredient-search-form" class="search-row" role="search" novalidate>
+            <label for="ingredient-search" class="visually-hidden">Ingredient to search for</label>
+            <input
+              id="ingredient-search"
+              type="search"
+              placeholder="e.g. chicken breast"
+              autocomplete="off"
+              enterkeyhint="search"
+            />
+            <button type="submit" class="primary">Search</button>
+          </form>
+          <button type="button" id="ingredient-scan" class="secondary">Scan a barcode</button>
+          <p id="ingredient-status" class="hint search-status" aria-live="polite"></p>
+          <ul id="ingredient-results" class="food-results"></ul>
+
+          <form id="ingredient-amount" class="portion" hidden novalidate>
+            <p id="ingredient-name" class="portion-name"></p>
+            <div class="row">
+              <label class="stacked">
+                Amount
+                <input id="ingredient-qty" type="number" inputmode="decimal" step="any" min="0" />
+              </label>
+              <label class="stacked portion-unit">
+                Unit
+                <select id="ingredient-unit"></select>
+              </label>
+            </div>
+            <p id="ingredient-preview" class="portion-preview" aria-live="polite"></p>
+            <button type="submit" class="primary">Add to recipe</button>
+          </form>
+
+          <p class="error" id="error-recipe-ingredients"></p>
+          <button type="button" id="recipe-save" class="primary">Save recipe</button>
+        </details>
+
+        <button type="button" id="prep-close" class="secondary">Back to the kitchen</button>
       </div>
     </div>
 
