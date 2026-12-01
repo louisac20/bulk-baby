@@ -10,11 +10,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-QdoIbXjY.js"></script>
+    <script type="module" crossorigin src="./assets/index-CZ6-lEQ1.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DWYXVO0i.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Blbug_db.css">
   </head>
   <body>
     <div id="game"></div>
@@ -250,6 +250,33 @@
         </section>
 
         <button type="button" id="court-close" class="secondary">Back to town</button>
+      </div>
+    </div>
+
+    <div id="plan-overlay" class="overlay" hidden>
+      <div
+        id="plan-panel"
+        class="panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="plan-title"
+        tabindex="-1"
+      >
+        <h2 id="plan-title">Workout Plan</h2>
+        <p class="hint">
+          Today's workout is the next one in your split, whatever the day of the week. Each exercise
+          ticks off when you log it at its station.
+        </p>
+        <label for="plan-split">Your split</label>
+        <select id="plan-split"></select>
+        <p id="plan-empty" class="hint">Pick a split to see today's workout.</p>
+        <section id="plan-today" aria-labelledby="plan-day-title" hidden>
+          <h3 id="plan-day-title"></h3>
+          <ul id="plan-list" class="plan-list"></ul>
+          <p id="plan-progress" class="status" role="status"></p>
+          <button type="button" id="plan-skip" class="secondary">Skip to the next workout</button>
+        </section>
+        <button type="button" id="plan-close" class="secondary">Back to the gym</button>
       </div>
     </div>
 
