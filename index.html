@@ -10,11 +10,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-CZ6-lEQ1.js"></script>
+    <script type="module" crossorigin src="./assets/index-DJBK4Sti.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Blbug_db.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BosC2iZ1.css">
   </head>
   <body>
     <div id="game"></div>
@@ -448,6 +448,7 @@
             />
             <button type="submit" id="food-search-button" class="primary">Search</button>
           </form>
+          <button type="button" id="food-scan" class="secondary">Scan a barcode</button>
           <p id="food-search-status" class="hint search-status" aria-live="polite"></p>
           <ul id="food-results" class="food-results"></ul>
 
@@ -705,6 +706,38 @@
         </section>
 
         <button type="button" id="treadmill-close" class="secondary">Back to the gym</button>
+      </div>
+    </div>
+
+    <div id="barcode-overlay" class="overlay" hidden>
+      <div
+        id="barcode-panel"
+        class="panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="barcode-title"
+        tabindex="-1"
+      >
+        <h2 id="barcode-title">Scan a Barcode</h2>
+        <div class="barcode-view">
+          <video id="barcode-video" muted playsinline></video>
+          <div class="barcode-box" aria-hidden="true"></div>
+        </div>
+        <p id="barcode-status" class="hint" role="status"></p>
+        <form id="barcode-form" class="search-row" novalidate>
+          <label for="barcode-digits" class="visually-hidden">Barcode numbers</label>
+          <input
+            id="barcode-digits"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="Or type the numbers"
+            aria-describedby="error-barcode"
+          />
+          <button type="submit" class="primary">Look up</button>
+        </form>
+        <p class="error" id="error-barcode"></p>
+        <button type="button" id="barcode-close" class="secondary">Cancel</button>
       </div>
     </div>
 
