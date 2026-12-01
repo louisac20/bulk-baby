@@ -10,11 +10,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-B5ILO0-y.js"></script>
+    <script type="module" crossorigin src="./assets/index-BDF8-At3.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-1zsmaoL1.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BZLYu4Wo.css">
   </head>
   <body>
     <div id="game"></div>
@@ -371,6 +371,83 @@
         </form>
         <p id="scale-status" class="status" role="status"></p>
         <button type="button" id="scale-close" class="secondary">Back to the lab</button>
+      </div>
+    </div>
+
+    <div id="home-overlay" class="overlay" hidden>
+      <div
+        id="home-panel"
+        class="panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="home-title"
+        tabindex="-1"
+      >
+        <h2 id="home-title">Mirror</h2>
+        <p class="hint">
+          Choose how your baby looks. The preview changes as you pick, and Save makes it the look
+          everywhere in the game.
+        </p>
+        <canvas id="home-preview" width="20" height="20" aria-label="Preview of your baby"></canvas>
+        <form id="home-form" novalidate>
+          <label for="home-name">Name (optional)</label>
+          <input id="home-name" type="text" autocomplete="off" />
+          <div id="home-options"></div>
+          <button type="submit" class="primary">Save</button>
+        </form>
+        <p id="home-status" class="status" role="status"></p>
+        <button type="button" id="home-close" class="secondary">Back to the home</button>
+      </div>
+    </div>
+
+    <div id="sleep-overlay" class="overlay" hidden>
+      <div
+        id="sleep-panel"
+        class="panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sleep-title"
+        tabindex="-1"
+      >
+        <h2 id="sleep-title">Bed</h2>
+        <p class="hint">
+          Your muscles grow while you sleep. Most lifters aim for 7 to 9 hours. Log how long you
+          slept last night.
+        </p>
+        <p id="sleep-last" class="last-time"></p>
+        <form id="sleep-form" novalidate>
+          <label for="sleep-hours">Hours you slept last night</label>
+          <div class="search-row">
+            <input
+              id="sleep-hours"
+              type="number"
+              inputmode="decimal"
+              step="any"
+              aria-describedby="error-sleep"
+            />
+            <button type="submit" class="primary">Save</button>
+          </div>
+          <p class="error" id="error-sleep" role="alert"></p>
+        </form>
+        <p id="sleep-status" class="status" role="status"></p>
+        <h3>Your last 7 days</h3>
+        <p id="sleep-summary" class="hint"></p>
+        <ol id="sleep-chart" class="sleep-chart" aria-label="Hours slept each day"></ol>
+        <form id="sleep-goal-form" novalidate>
+          <label for="sleep-goal">Sleep goal (hours a night)</label>
+          <div class="search-row">
+            <input
+              id="sleep-goal"
+              type="number"
+              inputmode="decimal"
+              step="any"
+              aria-describedby="error-sleep-goal"
+            />
+            <button type="submit" class="secondary">Set goal</button>
+          </div>
+          <p class="error" id="error-sleep-goal" role="alert"></p>
+        </form>
+        <button type="button" id="sleep-close" class="secondary">Back to the home</button>
       </div>
     </div>
 
