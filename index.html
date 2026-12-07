@@ -10,7 +10,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-BwcpEtt7.js"></script>
+    <script type="module" crossorigin src="./assets/index-CZj9hrTr.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
@@ -294,13 +294,25 @@
       >
         <h2 id="trophy-title">Trophy Board</h2>
         <p class="hint">
-          Who reached their calorie target on the most of the last 7 days? Friends see only your
-          first name and which days you hit your target, never your logs.
+          Compare the last 7 days with friends. They see your baby's name (or your first name if
+          your baby has none), which days you hit your target, your pounds gained, and how many sets
+          you lifted, never your logs.
         </p>
         <p id="trophy-guest" class="hint" hidden>
           Sign in to compete with friends: tap Guest at the top of the screen.
         </p>
         <div id="trophy-account">
+          <div class="range-switch" role="group" aria-label="What to rank by">
+            <button type="button" class="range-button" data-ranking="target" aria-pressed="true">
+              Days on target
+            </button>
+            <button type="button" class="range-button" data-ranking="gained" aria-pressed="false">
+              Pounds gained
+            </button>
+            <button type="button" class="range-button" data-ranking="sets" aria-pressed="false">
+              Lifting sets
+            </button>
+          </div>
           <p id="trophy-status" class="hint" role="status"></p>
           <ol id="trophy-list" class="trophy-list"></ol>
           <h3>Add a friend</h3>
