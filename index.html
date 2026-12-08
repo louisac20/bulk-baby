@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-sdDPiOdK.js"></script>
+    <script type="module" crossorigin src="./assets/index-CGyXPztA.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index--ookqCyZ.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DZzqPxer.css">
   </head>
   <body>
     <div id="game"></div>
@@ -748,6 +748,16 @@
           <p id="kitchen-empty" class="hint">Nothing logged yet today.</p>
           <ul id="food-entries" class="log-list"></ul>
           <button type="button" id="meal-start" class="secondary" hidden>Save as a meal</button>
+          <button type="button" id="copy-start" class="secondary" hidden></button>
+          <div id="copy-picker" class="meal-form" hidden>
+            <p class="hint">Yesterday's foods. Untick anything you didn't eat today.</p>
+            <ul id="copy-list" class="log-list" aria-label="Yesterday's foods"></ul>
+            <p class="error" id="error-copy" role="alert"></p>
+            <div class="row">
+              <button type="button" id="copy-add" class="primary">Add to today</button>
+              <button type="button" id="copy-cancel" class="secondary">Cancel</button>
+            </div>
+          </div>
           <form id="meal-form" class="meal-form" novalidate hidden>
             <p class="hint">Tick the foods that go together, then name the meal.</p>
             <label for="meal-name">Meal name</label>
