@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-BT4AKWBl.js"></script>
+    <script type="module" crossorigin src="./assets/index-DNuRkqcK.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DdLqfuBl.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DSoZTiv_.css">
   </head>
   <body>
     <div id="game"></div>
@@ -429,6 +429,39 @@
           <p class="error" id="error-scale" role="alert"></p>
         </form>
         <p id="scale-status" class="status" role="status"></p>
+        <form id="measure-form" class="measure-form" novalidate>
+          <h3>Measurements (inches)</h3>
+          <p class="hint">
+            Measure around the widest part, about once a week. Fill in any you measured; blanks keep
+            the last size. Arms and chest growing while your waist holds steady means it's muscle.
+          </p>
+          <p id="measure-last" class="last-time"></p>
+          <div class="measure-grid">
+            <label class="stacked">
+              Arms
+              <input name="arms" type="number" inputmode="decimal" step="any" min="0" />
+            </label>
+            <label class="stacked">
+              Chest
+              <input name="chest" type="number" inputmode="decimal" step="any" min="0" />
+            </label>
+            <label class="stacked">
+              Shoulders
+              <input name="shoulders" type="number" inputmode="decimal" step="any" min="0" />
+            </label>
+            <label class="stacked">
+              Waist
+              <input name="waist" type="number" inputmode="decimal" step="any" min="0" />
+            </label>
+            <label class="stacked">
+              Thighs
+              <input name="thighs" type="number" inputmode="decimal" step="any" min="0" />
+            </label>
+          </div>
+          <button type="submit" class="primary">Save measurements</button>
+          <p class="error" id="error-measure" role="alert"></p>
+          <p id="measure-status" class="status" role="status"></p>
+        </form>
         <button type="button" id="scale-close" class="secondary">Back to the lab</button>
       </div>
     </div>
