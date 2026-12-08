@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-BT8Gq2s9.js"></script>
+    <script type="module" crossorigin src="./assets/index-ml70Aj1D.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Coo5cXxf.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DdLqfuBl.css">
   </head>
   <body>
     <div id="game"></div>
@@ -370,6 +370,22 @@
           <p id="trophy-added" class="status" role="status"></p>
         </div>
         <button type="button" id="trophy-close" class="secondary">Back to the gym</button>
+      </div>
+    </div>
+
+    <div id="coach-overlay" class="overlay" hidden>
+      <div
+        id="coach-panel"
+        class="panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="coach-title"
+        tabindex="-1"
+      >
+        <h2 id="coach-title">Coach</h2>
+        <p class="hint">Tips from your own logs. Check back after a workout or a few meals!</p>
+        <ul id="coach-tips" class="coach-tips"></ul>
+        <button type="button" id="coach-close" class="secondary">Back to the gym</button>
       </div>
     </div>
 
