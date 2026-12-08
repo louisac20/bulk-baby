@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-BhU5I9pZ.js"></script>
+    <script type="module" crossorigin src="./assets/index-sdDPiOdK.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DGie5LdB.css">
+    <link rel="stylesheet" crossorigin href="./assets/index--ookqCyZ.css">
   </head>
   <body>
     <div id="game"></div>
@@ -33,6 +33,12 @@
         <div class="hud-top">
           <p id="hud-targets" class="hud-pill"></p>
           <p id="hud-streak" class="hud-pill hud-streak" hidden></p>
+          <div id="rest-timer" class="hud-pill rest-timer" hidden>
+            <button id="rest-toggle" class="rest-time" type="button"></button>
+            <button id="rest-stop" class="rest-stop" type="button" aria-label="Hide the rest timer">
+              ✕
+            </button>
+          </div>
           <button
             id="quest-button"
             class="hud-pill hud-button"
@@ -859,6 +865,23 @@
         </form>
 
         <p id="gym-status" class="status" role="status"></p>
+
+        <div class="rest-settings">
+          <label class="supplement-check">
+            <input id="rest-on" type="checkbox" />
+            <span>Rest timer: a stopwatch starts in the top bar after each set</span>
+          </label>
+          <label id="rest-goal-label" class="stacked" hidden>
+            Chime when I've rested
+            <select id="rest-goal">
+              <option value="60">1:00</option>
+              <option value="90">1:30</option>
+              <option value="120">2:00</option>
+              <option value="180">3:00</option>
+              <option value="">No chime</option>
+            </select>
+          </label>
+        </div>
 
         <section aria-labelledby="gym-today-title">
           <h3 id="gym-today-title">Today's workout</h3>
