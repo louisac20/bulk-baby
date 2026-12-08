@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-ChKj-irv.js"></script>
+    <script type="module" crossorigin src="./assets/index-BYyjMQiK.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-D9uP6sPq.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DcUWAI0a.css">
   </head>
   <body>
     <div id="game"></div>
@@ -230,6 +230,7 @@
           Log what the Gym doesn't cover: sports, games, and today's steps. What they burn is added
           to today's food target.
         </p>
+        <div id="court-day"></div>
         <p id="court-burn" class="last-time"></p>
 
         <section aria-labelledby="court-activity-title">
@@ -596,7 +597,11 @@
         tabindex="-1"
       >
         <h2 id="kitchen-title">Kitchen Stove</h2>
-        <p class="hint">Log what you ate today. Totals start fresh every morning.</p>
+        <p class="hint">
+          Log what you ate today. Totals start fresh every morning. Forgot something? Tap ◀ to log
+          an earlier day.
+        </p>
+        <div id="kitchen-day"></div>
 
         <section aria-labelledby="kitchen-today-title">
           <h3 id="kitchen-today-title">Today so far</h3>
@@ -803,6 +808,7 @@
       >
         <h2 id="gym-title">Gym</h2>
         <p class="hint">Log the sets you just did. Use 0 lb for bodyweight exercises.</p>
+        <div id="gym-day"></div>
 
         <form id="workout-form" novalidate>
           <div id="exercise-choice">
@@ -927,6 +933,7 @@
       >
         <h2 id="treadmill-title">Treadmill</h2>
         <p class="hint">Log the cardio you did. Its calories are added to today's food target.</p>
+        <div id="treadmill-day"></div>
 
         <form id="cardio-form" novalidate>
           <label for="cardio-pace">How hard did you go?</label>
