@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-Buvhlsp1.js"></script>
+    <script type="module" crossorigin src="./assets/index-CMiSUxln.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BjPlCB-z.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Coo5cXxf.css">
   </head>
   <body>
     <div id="game"></div>
@@ -33,10 +33,21 @@
         <div class="hud-top">
           <p id="hud-targets" class="hud-pill"></p>
           <p id="hud-streak" class="hud-pill hud-streak" hidden></p>
+          <button
+            id="quest-button"
+            class="hud-pill hud-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="quest-list"
+          ></button>
           <button id="ambience-button" class="hud-pill hud-button" type="button"></button>
           <button id="music-button" class="hud-pill hud-button" type="button"></button>
           <button id="mute-button" class="hud-pill hud-button" type="button"></button>
           <button id="account-button" class="hud-pill hud-button" type="button" hidden></button>
+        </div>
+        <div id="quest-list" class="hud-pill quest-list" hidden>
+          <p class="quest-title">Today's quests</p>
+          <ul id="quest-items"></ul>
         </div>
         <div id="hud-pace" class="hud-pill hud-pace" hidden>
           <div class="pace-track" role="img" aria-labelledby="pace-text">
