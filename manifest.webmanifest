@@ -1,0 +1,16 @@
+{
+  "name": "Bulk Baby",
+  "short_name": "Bulk Baby",
+  "description": "A cozy pixel game for hardgainers: log food, workouts, and weigh-ins, and watch your baby get buff.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2e4a2a",
+  "theme_color": "#2e4a2a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
