@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-CGyXPztA.js"></script>
+    <script type="module" crossorigin src="./assets/index-ChKj-irv.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DZzqPxer.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-D9uP6sPq.css">
   </head>
   <body>
     <div id="game"></div>
@@ -338,6 +338,18 @@
           Sign in to compete with friends: tap Guest at the top of the screen.
         </p>
         <div id="trophy-account">
+          <section
+            id="challenge-card"
+            class="challenge-card"
+            aria-labelledby="challenge-title"
+            hidden
+          >
+            <p class="challenge-kicker">Weekly challenge · <span id="challenge-left"></span></p>
+            <h3 id="challenge-title"></h3>
+            <p id="challenge-goal" class="hint"></p>
+            <ol id="challenge-standings" class="challenge-standings"></ol>
+            <p id="challenge-last" class="hint"></p>
+          </section>
           <div class="range-switch" role="group" aria-label="What to rank by">
             <button type="button" class="range-button" data-ranking="target" aria-pressed="true">
               Days on target
