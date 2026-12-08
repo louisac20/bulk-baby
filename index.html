@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-DNuRkqcK.js"></script>
+    <script type="module" crossorigin src="./assets/index-DllhuKiA.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DSoZTiv_.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bdw18FZf.css">
   </head>
   <body>
     <div id="game"></div>
@@ -463,6 +463,31 @@
           <p id="measure-status" class="status" role="status"></p>
         </form>
         <button type="button" id="scale-close" class="secondary">Back to the lab</button>
+      </div>
+    </div>
+
+    <div id="photos-overlay" class="overlay" hidden>
+      <div
+        id="photos-panel"
+        class="panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="photos-title"
+        tabindex="-1"
+      >
+        <h2 id="photos-title">Progress photos</h2>
+        <p class="hint">
+          Take one about every week or two, in the same spot, light, and pose, so the change is easy
+          to see. Photos stay only on this device: they never go to your account, so no one else can
+          see them.
+        </p>
+        <button type="button" id="photos-add" class="primary">Add photo</button>
+        <input id="photos-file" type="file" accept="image/*" hidden />
+        <p id="photos-status" class="status" role="status"></p>
+        <div id="photos-compare"></div>
+        <h3 id="photos-all-title" hidden>All photos</h3>
+        <ul id="photos-list" class="photo-list" aria-labelledby="photos-all-title"></ul>
+        <button type="button" id="photos-close" class="secondary">Back to the lab</button>
       </div>
     </div>
 
