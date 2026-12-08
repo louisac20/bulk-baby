@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-CJljK1o1.js"></script>
+    <script type="module" crossorigin src="./assets/index-BhU5I9pZ.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BWhwjZpl.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DGie5LdB.css">
   </head>
   <body>
     <div id="game"></div>
@@ -1011,6 +1011,29 @@
           <p id="prep-empty" class="hint">No recipes yet. Make your first one below.</p>
           <ul id="prep-recipes" class="log-list"></ul>
           <p id="prep-status" class="status" role="status"></p>
+        </section>
+
+        <section aria-labelledby="grocery-title">
+          <h3 id="grocery-title">Grocery list</h3>
+          <p id="grocery-no-recipes" class="hint">
+            Save a recipe first, then make a shopping list from it here.
+          </p>
+          <div id="grocery-maker">
+            <p class="hint">
+              Tick the recipes you'll cook and how many batches of each. The same food is added up
+              into one line.
+            </p>
+            <ul id="grocery-choices" class="log-list"></ul>
+            <button type="button" id="grocery-make" class="primary">Make list</button>
+            <p class="error" id="error-grocery" role="alert"></p>
+          </div>
+          <div id="grocery-current" hidden>
+            <p id="grocery-for" class="last-time"></p>
+            <p id="grocery-left" class="hint"></p>
+            <ul id="grocery-items" class="log-list" aria-label="Groceries to buy"></ul>
+            <button type="button" id="grocery-clear" class="secondary">Clear list</button>
+          </div>
+          <p id="grocery-status" class="status" role="status"></p>
         </section>
 
         <details id="prep-new">
