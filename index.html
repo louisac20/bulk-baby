@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-DllhuKiA.js"></script>
+    <script type="module" crossorigin src="./assets/index-Ehp8xR-T.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Bdw18FZf.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BSUFYRnf.css">
   </head>
   <body>
     <div id="game"></div>
@@ -917,6 +917,51 @@
         </section>
 
         <button type="button" id="treadmill-close" class="secondary">Back to the gym</button>
+      </div>
+    </div>
+
+    <div id="supplements-overlay" class="overlay" hidden>
+      <div
+        id="supplements-panel"
+        class="panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="supplements-title"
+        tabindex="-1"
+      >
+        <h2 id="supplements-title">Supplements</h2>
+        <p class="hint">
+          Check off each one when you take it. Creatine works by building up, so taking it every day
+          matters more than when. Take them all to keep your streak going.
+        </p>
+        <p id="supplements-streak" class="last-time"></p>
+        <ul id="supplements-list" class="supplement-list" aria-label="Today's supplements"></ul>
+        <p id="supplements-empty" class="hint" hidden>
+          Your shelf is empty. Add a supplement below to start a streak.
+        </p>
+        <p id="supplements-status" class="status" role="status"></p>
+        <form id="supplement-form" novalidate>
+          <h3>Add a supplement</h3>
+          <div class="measure-grid">
+            <label class="stacked">
+              Name
+              <input
+                id="supplement-name"
+                type="text"
+                maxlength="40"
+                placeholder="e.g. Vitamin D"
+                aria-describedby="error-supplement"
+              />
+            </label>
+            <label class="stacked">
+              Amount (optional)
+              <input id="supplement-dose" type="text" maxlength="20" placeholder="e.g. 2000 IU" />
+            </label>
+          </div>
+          <button type="submit" class="primary">Add</button>
+          <p class="error" id="error-supplement" role="alert"></p>
+        </form>
+        <button type="button" id="supplements-close" class="secondary">Back to the kitchen</button>
       </div>
     </div>
 
