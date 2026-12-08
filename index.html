@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-Ehp8xR-T.js"></script>
+    <script type="module" crossorigin src="./assets/index-CJljK1o1.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BSUFYRnf.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BWhwjZpl.css">
   </head>
   <body>
     <div id="game"></div>
@@ -624,6 +624,15 @@
           <ul id="snack-list" class="log-list"></ul>
         </section>
 
+        <section aria-labelledby="kitchen-meals-title">
+          <h3 id="kitchen-meals-title">Your meals</h3>
+          <p id="meals-empty" class="hint">
+            Eat the same foods together often? Log them, then tap Save as a meal under Eaten today
+            to log them all with one tap next time.
+          </p>
+          <ul id="meals-list" class="log-list"></ul>
+        </section>
+
         <section aria-labelledby="kitchen-again-title">
           <h3 id="kitchen-again-title">Eat again</h3>
           <p id="eat-again-empty" class="hint">
@@ -732,6 +741,23 @@
           <h3 id="kitchen-eaten-title">Eaten today</h3>
           <p id="kitchen-empty" class="hint">Nothing logged yet today.</p>
           <ul id="food-entries" class="log-list"></ul>
+          <button type="button" id="meal-start" class="secondary" hidden>Save as a meal</button>
+          <form id="meal-form" class="meal-form" novalidate hidden>
+            <p class="hint">Tick the foods that go together, then name the meal.</p>
+            <label for="meal-name">Meal name</label>
+            <input
+              id="meal-name"
+              type="text"
+              maxlength="40"
+              placeholder="e.g. Usual breakfast"
+              aria-describedby="error-meal"
+            />
+            <p class="error" id="error-meal" role="alert"></p>
+            <div class="row">
+              <button type="submit" class="primary">Save meal</button>
+              <button type="button" id="meal-cancel" class="secondary">Cancel</button>
+            </div>
+          </form>
         </section>
 
         <button type="button" id="kitchen-close" class="secondary">Back to the kitchen</button>
