@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-pnsGol73.js"></script>
+    <script type="module" crossorigin src="./assets/index-CCp_w4Ua.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BcvgVKH5.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-iS0YMHMb.css">
   </head>
   <body>
     <div id="game"></div>
@@ -406,63 +406,87 @@
         tabindex="-1"
       >
         <h2 id="trophy-title">Trophy Board</h2>
-        <p class="hint">
-          Compare the last 7 days with friends. They see your baby's name (or your first name if
-          your baby has none), which days you hit your target, your pounds gained, and how many sets
-          you lifted, never your logs.
-        </p>
+        <p class="hint">Your last 7 days against your friends'.</p>
         <p id="trophy-guest" class="hint" hidden>
           Sign in to compete with friends: tap Guest at the top of the screen.
         </p>
         <div id="trophy-account">
-          <section
-            id="challenge-card"
-            class="challenge-card"
-            aria-labelledby="challenge-title"
-            hidden
-          >
-            <p class="challenge-kicker">Weekly challenge · <span id="challenge-left"></span></p>
-            <h3 id="challenge-title"></h3>
-            <p id="challenge-goal" class="hint"></p>
-            <ol id="challenge-standings" class="challenge-standings"></ol>
-            <p id="challenge-last" class="hint"></p>
-          </section>
-          <div class="range-switch" role="group" aria-label="What to rank by">
-            <button type="button" class="range-button" data-ranking="target" aria-pressed="true">
-              Days on target
+          <div class="panel-tabs" role="tablist" aria-label="Trophy board">
+            <button
+              type="button"
+              role="tab"
+              id="trophy-tab-board"
+              aria-controls="trophy-page-board"
+              aria-selected="true"
+            >
+              Rankings
             </button>
-            <button type="button" class="range-button" data-ranking="gained" aria-pressed="false">
-              Pounds gained
-            </button>
-            <button type="button" class="range-button" data-ranking="sets" aria-pressed="false">
-              Lifting sets
+            <button
+              type="button"
+              role="tab"
+              id="trophy-tab-add"
+              aria-controls="trophy-page-add"
+              aria-selected="false"
+            >
+              Add friend
             </button>
           </div>
-          <p id="trophy-status" class="hint" role="status"></p>
-          <ol id="trophy-list" class="trophy-list"></ol>
-          <h3>Add a friend</h3>
-          <div class="friend-code-row">
-            <span>Your friend code:</span>
-            <strong id="trophy-code" class="friend-code">…</strong>
-            <button type="button" id="trophy-copy" class="secondary small">Copy</button>
+          <div id="trophy-page-board" role="tabpanel" aria-labelledby="trophy-tab-board">
+            <section
+              id="challenge-card"
+              class="challenge-card"
+              aria-labelledby="challenge-title"
+              hidden
+            >
+              <p class="challenge-kicker">Weekly challenge · <span id="challenge-left"></span></p>
+              <h3 id="challenge-title"></h3>
+              <p id="challenge-goal" class="hint"></p>
+              <ol id="challenge-standings" class="challenge-standings"></ol>
+              <p id="challenge-last" class="hint"></p>
+            </section>
+            <div class="range-switch" role="group" aria-label="What to rank by">
+              <button type="button" class="range-button" data-ranking="target" aria-pressed="true">
+                🎯 On target
+              </button>
+              <button type="button" class="range-button" data-ranking="gained" aria-pressed="false">
+                📈 Gained
+              </button>
+              <button type="button" class="range-button" data-ranking="sets" aria-pressed="false">
+                🏋️ Sets
+              </button>
+            </div>
+            <p id="trophy-status" class="hint" role="status"></p>
+            <ol id="trophy-list" class="trophy-list"></ol>
           </div>
-          <p class="hint">Give your code to a friend, or type theirs below.</p>
-          <form id="trophy-add-form" class="search-row" novalidate>
-            <label for="trophy-friend-code" class="visually-hidden">Friend's code</label>
-            <input
-              id="trophy-friend-code"
-              type="text"
-              autocomplete="off"
-              autocapitalize="characters"
-              spellcheck="false"
-              maxlength="12"
-              placeholder="Friend's code"
-              aria-describedby="error-trophy"
-            />
-            <button type="submit" class="primary">Add</button>
-          </form>
-          <p class="error" id="error-trophy" role="alert"></p>
-          <p id="trophy-added" class="status" role="status"></p>
+          <div id="trophy-page-add" role="tabpanel" aria-labelledby="trophy-tab-add" hidden>
+            <div class="friend-code-card">
+              <span class="hint">Your friend code</span>
+              <strong id="trophy-code" class="friend-code">…</strong>
+              <button type="button" id="trophy-copy" class="secondary">Copy my code</button>
+            </div>
+            <p class="hint">Send your code to a friend, or type theirs below.</p>
+            <form id="trophy-add-form" class="search-row" novalidate>
+              <label for="trophy-friend-code" class="visually-hidden">Friend's code</label>
+              <input
+                id="trophy-friend-code"
+                type="text"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                maxlength="12"
+                placeholder="Friend's code"
+                aria-describedby="error-trophy"
+              />
+              <button type="submit" class="primary">Add</button>
+            </form>
+            <p class="error" id="error-trophy" role="alert"></p>
+            <p id="trophy-added" class="status" role="status"></p>
+            <p class="hint">
+              Friends see your baby's name (or your first name if your baby has none), which days
+              you hit your target, your pounds gained, and how many sets you lifted, never your
+              logs.
+            </p>
+          </div>
         </div>
         <button type="button" id="trophy-close" class="secondary">Back to the gym</button>
       </div>
