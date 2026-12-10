@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-BmZR-at0.js"></script>
+    <script type="module" crossorigin src="./assets/index-kqyN7b3C.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-fYhMtgJ7.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CztD83wF.css">
   </head>
   <body>
     <div id="game"></div>
@@ -910,7 +910,6 @@
         tabindex="-1"
       >
         <h2 id="gym-title">Gym</h2>
-        <p class="hint">Log the sets you just did. Use 0 lb for bodyweight exercises.</p>
         <div id="gym-day"></div>
 
         <form id="workout-form" novalidate>
@@ -967,40 +966,70 @@
 
           <fieldset id="set-fields" aria-describedby="error-workout">
             <legend class="visually-hidden">Sets, reps, and weight</legend>
-            <div class="row">
-              <label class="stacked">
-                Sets
-                <input name="sets" type="number" inputmode="numeric" min="1" />
-              </label>
-              <label class="stacked">
-                Reps
-                <input name="reps" type="number" inputmode="numeric" min="1" />
-              </label>
-              <label class="stacked">
-                Weight (lb)
-                <input name="weight" type="number" inputmode="decimal" />
-              </label>
+            <div class="stat-row">
+              <label for="gym-sets">Sets</label>
+              <input
+                id="gym-sets"
+                name="sets"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                data-step="1"
+              />
             </div>
-            <p id="plate-hint" class="hint" aria-live="polite" hidden></p>
+            <div class="stat-row">
+              <label for="gym-reps">Reps</label>
+              <input
+                id="gym-reps"
+                name="reps"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                data-step="1"
+              />
+            </div>
+            <div class="stat-row">
+              <label for="gym-weight">Weight (lb)</label>
+              <input
+                id="gym-weight"
+                name="weight"
+                type="number"
+                inputmode="decimal"
+                data-step="5"
+                aria-describedby="weight-hint"
+              />
+            </div>
+            <p id="weight-hint" class="hint stat-hint">Use 0 for bodyweight moves.</p>
+            <p id="plate-hint" class="hint stat-hint" aria-live="polite" hidden></p>
           </fieldset>
           <fieldset id="minute-fields" aria-describedby="error-workout" hidden>
             <legend class="visually-hidden">How long you stretched</legend>
-            <label class="stacked">
-              Minutes
-              <input name="minutes" type="number" inputmode="numeric" min="1" />
-            </label>
+            <div class="stat-row">
+              <label for="gym-minutes">Minutes</label>
+              <input
+                id="gym-minutes"
+                name="minutes"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                data-step="1"
+              />
+            </div>
           </fieldset>
           <p class="error" id="error-workout"></p>
 
-          <button type="submit" class="primary">Log it</button>
+          <button type="submit" class="primary big-action">Log it</button>
         </form>
 
         <p id="gym-status" class="status" role="status"></p>
 
         <div class="rest-settings">
-          <label class="supplement-check">
-            <input id="rest-on" type="checkbox" />
-            <span>Rest timer: a stopwatch starts in the top bar after each set</span>
+          <label class="switch-row">
+            <span class="entry-text">
+              <span class="entry-name">Rest timer</span>
+              <span class="hint">Starts a stopwatch in the top bar after each set</span>
+            </span>
+            <input id="rest-on" class="pixel-switch" type="checkbox" role="switch" />
           </label>
           <label id="rest-goal-label" class="stacked" hidden>
             Chime when I've rested
