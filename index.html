@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-kqyN7b3C.js"></script>
+    <script type="module" crossorigin src="./assets/index-gwTa5Xew.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CztD83wF.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bc1BrCwS.css">
   </head>
   <body>
     <div id="game"></div>
@@ -281,10 +281,7 @@
         tabindex="-1"
       >
         <h2 id="court-title">Sports Court</h2>
-        <p class="hint">
-          Log what the Gym doesn't cover: sports, games, and today's steps. What they burn is added
-          to today's food target.
-        </p>
+        <p class="hint">Sports, games, and steps the Gym doesn't cover.</p>
         <div id="court-day"></div>
         <p id="court-burn" class="last-time"></p>
 
@@ -307,17 +304,20 @@
               <select id="activity-effort" aria-describedby="error-activity-name"></select>
               <p class="error" id="error-activity-name"></p>
             </div>
-            <label for="activity-minutes">Minutes</label>
-            <input
-              id="activity-minutes"
-              type="number"
-              inputmode="numeric"
-              min="1"
-              max="600"
-              aria-describedby="error-activity-minutes"
-            />
+            <div class="stat-row">
+              <label for="activity-minutes">Minutes</label>
+              <input
+                id="activity-minutes"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                max="600"
+                data-step="5"
+                aria-describedby="error-activity-minutes"
+              />
+            </div>
             <p class="error" id="error-activity-minutes"></p>
-            <button type="submit" class="primary">Log it</button>
+            <button type="submit" class="primary big-action">Log it</button>
           </form>
           <p id="activity-status" class="status" role="status"></p>
           <p id="activity-empty" class="hint">No activities logged yet today.</p>
@@ -327,18 +327,20 @@
         <section aria-labelledby="court-steps-title">
           <h3 id="court-steps-title">Steps today</h3>
           <p class="hint">From your phone's health app or a watch.</p>
-          <form id="steps-form" class="search-row" novalidate>
-            <label for="steps-count" class="visually-hidden">Today's steps</label>
-            <input
-              id="steps-count"
-              type="number"
-              inputmode="numeric"
-              min="0"
-              max="100000"
-              placeholder="Today's steps"
-              aria-describedby="error-steps"
-            />
-            <button type="submit" class="primary">Save</button>
+          <form id="steps-form" novalidate>
+            <div class="stat-row">
+              <label for="steps-count">Steps</label>
+              <input
+                id="steps-count"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                max="100000"
+                data-step="500"
+                aria-describedby="error-steps"
+              />
+            </div>
+            <button type="submit" class="primary">Save steps</button>
           </form>
           <p class="error" id="error-steps"></p>
           <p id="steps-status" class="status" role="status"></p>
@@ -1064,7 +1066,6 @@
         tabindex="-1"
       >
         <h2 id="treadmill-title">Treadmill</h2>
-        <p class="hint">Log the cardio you did. Its calories are added to today's food target.</p>
         <div id="treadmill-day"></div>
 
         <form id="cardio-form" novalidate>
@@ -1073,48 +1074,51 @@
             <option value="">Choose one…</option>
           </select>
 
-          <label for="cardio-minutes">Minutes</label>
-          <input
-            id="cardio-minutes"
-            name="minutes"
-            type="number"
-            inputmode="numeric"
-            min="1"
-            aria-describedby="error-cardio"
-          />
           <fieldset id="cardio-custom" hidden>
             <legend class="visually-hidden">Your speed and incline</legend>
-            <div class="row">
-              <label class="stacked">
-                Speed (mph)
-                <input
-                  id="cardio-speed"
-                  name="speed"
-                  type="number"
-                  inputmode="decimal"
-                  min="0.5"
-                  step="0.1"
-                  aria-describedby="error-cardio"
-                />
-              </label>
-              <label class="stacked">
-                Incline (%)
-                <input
-                  id="cardio-incline"
-                  name="incline"
-                  type="number"
-                  inputmode="decimal"
-                  min="0"
-                  step="0.5"
-                  aria-describedby="error-cardio"
-                />
-              </label>
+            <div class="stat-row">
+              <label for="cardio-speed">Speed (mph)</label>
+              <input
+                id="cardio-speed"
+                name="speed"
+                type="number"
+                inputmode="decimal"
+                min="0.5"
+                step="0.1"
+                data-step="0.5"
+                aria-describedby="error-cardio"
+              />
+            </div>
+            <div class="stat-row">
+              <label for="cardio-incline">Incline (%)</label>
+              <input
+                id="cardio-incline"
+                name="incline"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.5"
+                data-step="0.5"
+                aria-describedby="error-cardio"
+              />
             </div>
           </fieldset>
+          <div class="stat-row">
+            <label for="cardio-minutes">Minutes</label>
+            <input
+              id="cardio-minutes"
+              name="minutes"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              data-step="5"
+              aria-describedby="error-cardio"
+            />
+          </div>
           <p class="error" id="error-cardio"></p>
-          <p id="cardio-preview" class="portion-preview" aria-live="polite"></p>
+          <p id="cardio-preview" class="last-time" aria-live="polite"></p>
 
-          <button type="submit" class="primary">Log it</button>
+          <button type="submit" class="primary big-action">Log it</button>
         </form>
 
         <p id="treadmill-status" class="status" role="status"></p>
