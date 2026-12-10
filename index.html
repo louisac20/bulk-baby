@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-CCp_w4Ua.js"></script>
+    <script type="module" crossorigin src="./assets/index-Dyf6HkvJ.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-iS0YMHMb.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-gpdA3sIt.css">
   </head>
   <body>
     <div id="game"></div>
@@ -1255,11 +1255,9 @@
         tabindex="-1"
       >
         <h2 id="supplements-title">Supplements</h2>
-        <p class="hint">
-          Check off each one when you take it. Creatine works by building up, so taking it every day
-          matters more than when. Take them all to keep your streak going.
-        </p>
+        <p class="hint">Tick each one when you take it. Take them all to keep your streak.</p>
         <p id="supplements-streak" class="last-time"></p>
+        <div id="supplements-bar" class="bar" aria-hidden="true"><div class="bar-fill"></div></div>
         <ul id="supplements-list" class="supplement-list" aria-label="Today's supplements"></ul>
         <p id="supplements-empty" class="hint" hidden>
           Your shelf is empty. Add a supplement below to start a streak.
@@ -1283,8 +1281,11 @@
               <input id="supplement-dose" type="text" maxlength="20" placeholder="e.g. 2000 IU" />
             </label>
           </div>
-          <button type="submit" class="primary">Add</button>
           <p class="error" id="error-supplement" role="alert"></p>
+          <button type="submit" class="primary">Add to my shelf</button>
+          <p class="hint">
+            Creatine works by building up, so taking it every day matters more than when.
+          </p>
         </form>
         <button type="button" id="supplements-close" class="secondary">Back to the kitchen</button>
       </div>
@@ -1301,42 +1302,72 @@
       >
         <h2 id="prep-title">Meal Prep</h2>
         <p class="hint">
-          Cooking in bulk? Save the recipe once, with everything that went in and how many portions
-          it makes. Then log a portion here, or from Eat again at the stove, with one tap.
+          Save a batch recipe once, then log a portion with one tap here or from Eat again.
         </p>
+        <div class="panel-tabs" role="tablist" aria-label="Meal prep">
+          <button
+            type="button"
+            role="tab"
+            id="prep-tab-recipes"
+            aria-controls="prep-page-recipes"
+            aria-selected="true"
+          >
+            Recipes
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="prep-tab-groceries"
+            aria-controls="prep-page-groceries"
+            aria-selected="false"
+          >
+            Groceries
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="prep-tab-new"
+            aria-controls="prep-page-new"
+            aria-selected="false"
+          >
+            + New
+          </button>
+        </div>
+        <div id="prep-page-recipes" role="tabpanel" aria-labelledby="prep-tab-recipes">
+          <section aria-labelledby="prep-recipes-title">
+            <h3 id="prep-recipes-title">Your recipes</h3>
+            <p id="prep-empty" class="hint">No recipes yet. Tap + New to make your first one.</p>
+            <ul id="prep-recipes" class="log-list"></ul>
+            <p id="prep-status" class="status" role="status"></p>
+          </section>
+        </div>
 
-        <section aria-labelledby="prep-recipes-title">
-          <h3 id="prep-recipes-title">Your recipes</h3>
-          <p id="prep-empty" class="hint">No recipes yet. Make your first one below.</p>
-          <ul id="prep-recipes" class="log-list"></ul>
-          <p id="prep-status" class="status" role="status"></p>
-        </section>
-
-        <section aria-labelledby="grocery-title">
-          <h3 id="grocery-title">Grocery list</h3>
-          <p id="grocery-no-recipes" class="hint">
-            Save a recipe first, then make a shopping list from it here.
-          </p>
-          <div id="grocery-maker">
-            <p class="hint">
-              Tick the recipes you'll cook and how many batches of each. The same food is added up
-              into one line.
+        <div id="prep-page-groceries" role="tabpanel" aria-labelledby="prep-tab-groceries" hidden>
+          <section aria-labelledby="grocery-title">
+            <h3 id="grocery-title">Grocery list</h3>
+            <p id="grocery-no-recipes" class="hint">
+              Save a recipe first, then make a shopping list from it here.
             </p>
-            <ul id="grocery-choices" class="log-list"></ul>
-            <button type="button" id="grocery-make" class="primary">Make list</button>
-            <p class="error" id="error-grocery" role="alert"></p>
-          </div>
-          <div id="grocery-current" hidden>
-            <p id="grocery-for" class="last-time"></p>
-            <p id="grocery-left" class="hint"></p>
-            <ul id="grocery-items" class="log-list" aria-label="Groceries to buy"></ul>
-            <button type="button" id="grocery-clear" class="secondary">Clear list</button>
-          </div>
-          <p id="grocery-status" class="status" role="status"></p>
-        </section>
+            <div id="grocery-maker">
+              <p class="hint">
+                Tick the recipes you'll cook and how many batches of each. The same food is added up
+                into one line.
+              </p>
+              <ul id="grocery-choices" class="log-list"></ul>
+              <button type="button" id="grocery-make" class="primary">Make list</button>
+              <p class="error" id="error-grocery" role="alert"></p>
+            </div>
+            <div id="grocery-current" hidden>
+              <p id="grocery-for" class="last-time"></p>
+              <p id="grocery-left" class="hint"></p>
+              <ul id="grocery-items" class="log-list" aria-label="Groceries to buy"></ul>
+              <button type="button" id="grocery-clear" class="secondary">Clear list</button>
+            </div>
+            <p id="grocery-status" class="status" role="status"></p>
+          </section>
+        </div>
 
-        <details id="prep-new">
-          <summary>New recipe</summary>
+        <div id="prep-page-new" role="tabpanel" aria-labelledby="prep-tab-new" hidden>
           <form id="recipe-form" novalidate>
             <label for="recipe-name">Recipe name</label>
             <input
@@ -1347,15 +1378,18 @@
               aria-describedby="error-recipe-name"
             />
             <p class="error" id="error-recipe-name"></p>
-            <label for="recipe-portions">How many portions does it make?</label>
-            <input
-              id="recipe-portions"
-              type="number"
-              inputmode="numeric"
-              min="1"
-              max="50"
-              aria-describedby="error-recipe-portions"
-            />
+            <div class="stat-row">
+              <label for="recipe-portions">Portions</label>
+              <input
+                id="recipe-portions"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                max="50"
+                data-step="1"
+                aria-describedby="error-recipe-portions"
+              />
+            </div>
             <p class="error" id="error-recipe-portions"></p>
           </form>
 
@@ -1398,8 +1432,8 @@
           </form>
 
           <p class="error" id="error-recipe-ingredients"></p>
-          <button type="button" id="recipe-save" class="primary">Save recipe</button>
-        </details>
+          <button type="button" id="recipe-save" class="primary big-action">Save recipe</button>
+        </div>
 
         <button type="button" id="prep-close" class="secondary">Back to the kitchen</button>
       </div>
