@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-yag253s7.js"></script>
+    <script type="module" crossorigin src="./assets/index-4ugMwpxR.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BxDIV4BE.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Br0DhWke.css">
   </head>
   <body>
     <div id="game"></div>
@@ -553,6 +553,15 @@
           >
             Measure
           </button>
+          <button
+            type="button"
+            role="tab"
+            id="scale-tab-goal"
+            aria-controls="scale-page-goal"
+            aria-selected="false"
+          >
+            Goal
+          </button>
         </div>
         <div id="scale-page-weigh" role="tabpanel" aria-labelledby="scale-tab-weigh">
           <p class="hint">
@@ -586,6 +595,58 @@
             <button type="submit" class="primary big-action">Save weigh-in</button>
           </form>
           <p id="scale-status" class="status" role="status"></p>
+        </div>
+        <div id="scale-page-goal" role="tabpanel" aria-labelledby="scale-tab-goal" hidden>
+          <section id="goal-card" class="goal-card" hidden>
+            <p class="goal-weights">
+              <span id="goal-current"></span> <span aria-hidden="true">→</span>
+              <span id="goal-target"></span>
+            </p>
+            <p id="goal-to-go" class="goal-to-go"></p>
+            <div class="goal-bar-wrap">
+              <div
+                id="goal-bar"
+                class="bar"
+                role="progressbar"
+                aria-labelledby="goal-to-go"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div id="goal-bar-fill" class="bar-fill"></div>
+              </div>
+              <div id="goal-marks" class="goal-marks" aria-hidden="true"></div>
+            </div>
+            <ul id="goal-milestones" class="goal-milestones" aria-label="5 lb milestones"></ul>
+            <p id="goal-planned" class="goal-date"></p>
+            <p id="goal-real" class="goal-date hint"></p>
+            <div class="row">
+              <button type="button" id="goal-change" class="secondary">Change goal</button>
+              <button type="button" id="goal-remove" class="remove-button" aria-label="Remove goal">
+                Remove
+              </button>
+            </div>
+          </section>
+          <form id="goal-form" novalidate>
+            <p id="goal-intro" class="hint">
+              Set the weight you're bulking to. You'll see a finish date from your weekly pace, and
+              a celebration every 5 lb on the way.
+            </p>
+            <div class="stat-row">
+              <label for="goal-weight">Goal weight (lb)</label>
+              <input
+                id="goal-weight"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                min="0"
+                data-step="1"
+                aria-describedby="error-goal"
+              />
+            </div>
+            <p class="error" id="error-goal" role="alert"></p>
+            <button type="submit" class="primary big-action">🎯 Set goal</button>
+          </form>
+          <p id="goal-status" class="status" role="status"></p>
         </div>
         <div id="scale-page-measure" role="tabpanel" aria-labelledby="scale-tab-measure" hidden>
           <form id="measure-form" class="measure-form" novalidate>
