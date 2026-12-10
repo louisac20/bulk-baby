@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-C1kCxl3J.js"></script>
+    <script type="module" crossorigin src="./assets/index-yag253s7.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CqPypkrp.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BxDIV4BE.css">
   </head>
   <body>
     <div id="game"></div>
@@ -1297,6 +1297,81 @@
       </div>
     </div>
 
+    <div id="blender-overlay" class="overlay" hidden>
+      <div
+        id="blender-panel"
+        class="panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="blender-title"
+        tabindex="-1"
+      >
+        <h2 id="blender-title">Blender</h2>
+        <div class="panel-tabs" role="tablist" aria-label="Blender">
+          <button
+            type="button"
+            role="tab"
+            id="blender-tab-build"
+            aria-controls="blender-page-build"
+            aria-selected="true"
+          >
+            Build
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="blender-tab-saved"
+            aria-controls="blender-page-saved"
+            aria-selected="false"
+          >
+            My shakes
+          </button>
+        </div>
+        <div id="blender-page-build" role="tabpanel" aria-labelledby="blender-tab-build">
+          <section class="shake-card" aria-live="polite">
+            <p class="shake-calories"><span id="shake-calories">0</span> kcal</p>
+            <p id="shake-macros" class="hint"></p>
+            <div id="shake-today" hidden>
+              <p id="shake-today-text" class="shake-today-text"></p>
+              <div class="bar" aria-hidden="true">
+                <div id="shake-bar-eaten" class="bar-fill"></div>
+                <div id="shake-bar-shake" class="bar-fill shake-part"></div>
+              </div>
+            </div>
+          </section>
+          <h3 id="shake-shelf-title">Tap to add</h3>
+          <div
+            id="shake-shelf"
+            class="choice-tiles shake-shelf"
+            role="group"
+            aria-labelledby="shake-shelf-title"
+          ></div>
+          <h3 id="shake-contents-title">In the blender</h3>
+          <p id="shake-empty" class="hint">Empty. Tap ingredients above to add a serving.</p>
+          <ul
+            id="shake-contents"
+            class="shake-contents"
+            aria-labelledby="shake-contents-title"
+          ></ul>
+          <label for="shake-name">Name (optional)</label>
+          <input id="shake-name" type="text" autocomplete="off" maxlength="40" />
+          <p class="error" id="error-shake" role="alert"></p>
+          <button type="button" id="shake-drink" class="primary big-action">
+            🥤 Blend &amp; drink
+          </button>
+          <button type="button" id="shake-save" class="secondary">Save to My shakes</button>
+          <p id="blender-status" class="status" role="status"></p>
+        </div>
+        <div id="blender-page-saved" role="tabpanel" aria-labelledby="blender-tab-saved" hidden>
+          <p id="shakes-empty" class="hint">
+            No saved shakes yet. Build one, then tap Save to My shakes.
+          </p>
+          <ul id="saved-shakes" class="log-list"></ul>
+          <p id="saved-shakes-status" class="status" role="status"></p>
+        </div>
+        <button type="button" id="blender-close" class="secondary">Back to the kitchen</button>
+      </div>
+    </div>
     <div id="supplements-overlay" class="overlay" hidden>
       <div
         id="supplements-panel"
