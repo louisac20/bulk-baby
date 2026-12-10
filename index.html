@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-4ugMwpxR.js"></script>
+    <script type="module" crossorigin src="./assets/index-CUx1HrRL.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Br0DhWke.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-FTK6_ml7.css">
   </head>
   <body>
     <div id="game"></div>
@@ -76,6 +76,32 @@
         <p id="hud-hint" class="hud-pill"></p>
       </div>
     </div>
+
+    <section
+      id="nudge-card"
+      class="panel nudge-card"
+      role="dialog"
+      aria-labelledby="nudge-title"
+      aria-describedby="nudge-text"
+      hidden
+    >
+      <button
+        id="nudge-close"
+        class="nudge-close"
+        type="button"
+        aria-label="Close the evening nudge"
+      >
+        ✕
+      </button>
+      <h2 id="nudge-title" class="nudge-title">🌙 Evening catch-up</h2>
+      <p id="nudge-text"></p>
+      <p id="nudge-item" class="nudge-item"></p>
+      <div id="nudge-buttons" class="nudge-buttons">
+        <button id="nudge-log" class="big-action" type="button">Log it</button>
+        <button id="nudge-dismiss" class="secondary" type="button">Not now</button>
+      </div>
+      <p id="nudge-status" class="status" role="status"></p>
+    </section>
 
     <div id="account-overlay" class="overlay" hidden>
       <div
