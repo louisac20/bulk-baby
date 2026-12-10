@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-Dyf6HkvJ.js"></script>
+    <script type="module" crossorigin src="./assets/index-BDWjE3dF.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-gpdA3sIt.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DW9Muqcu.css">
   </head>
   <body>
     <div id="game"></div>
@@ -215,16 +215,23 @@
         tabindex="-1"
       >
         <h2 id="progress-title">Progress</h2>
-        <p class="hint">
-          Each bar is one day, with today on the right. The dashed line is that day's target, and a
-          green bar reached it. On the body weight chart, each dot is a weigh-in, and the dashed
-          line is your chosen pace.
-        </p>
-        <div class="range-switch" role="group" aria-label="How far back to show">
-          <button type="button" id="progress-week" class="range-button" aria-pressed="true">
+        <div class="panel-tabs" role="tablist" aria-label="How far back to show">
+          <button
+            type="button"
+            role="tab"
+            id="progress-week"
+            aria-controls="progress-charts"
+            aria-selected="true"
+          >
             7 days
           </button>
-          <button type="button" id="progress-month" class="range-button" aria-pressed="false">
+          <button
+            type="button"
+            role="tab"
+            id="progress-month"
+            aria-controls="progress-charts"
+            aria-selected="false"
+          >
             30 days
           </button>
         </div>
@@ -232,7 +239,7 @@
           Scan yourself at the Lab scanner to see your targets on the charts.
         </p>
         <p id="progress-empty" class="hint" hidden></p>
-        <div id="progress-charts"></div>
+        <div id="progress-charts" role="tabpanel" aria-label="Your progress"></div>
         <button type="button" id="progress-close" class="secondary">Back to the lab</button>
       </div>
     </div>
@@ -663,17 +670,17 @@
         tabindex="-1"
       >
         <h2 id="photos-title">Progress photos</h2>
-        <p class="hint">
-          Take one about every week or two, in the same spot, light, and pose, so the change is easy
-          to see. Photos stay only on this device: they never go to your account, so no one else can
-          see them.
-        </p>
-        <button type="button" id="photos-add" class="primary">Add photo</button>
+        <p class="hint">Every week or two, in the same spot, light, and pose.</p>
+        <button type="button" id="photos-add" class="primary big-action">📷 Add photo</button>
         <input id="photos-file" type="file" accept="image/*" hidden />
         <p id="photos-status" class="status" role="status"></p>
         <div id="photos-compare"></div>
         <h3 id="photos-all-title" hidden>All photos</h3>
         <ul id="photos-list" class="photo-list" aria-labelledby="photos-all-title"></ul>
+        <p class="hint">
+          🔒 Photos stay only on this device. They never go to your account, so no one else can see
+          them.
+        </p>
         <button type="button" id="photos-close" class="secondary">Back to the lab</button>
       </div>
     </div>
@@ -688,16 +695,51 @@
         tabindex="-1"
       >
         <h2 id="home-title">Mirror</h2>
-        <p class="hint">
-          Choose how your baby looks. The preview changes as you pick, and Save makes it the look
-          everywhere in the game.
-        </p>
-        <canvas id="home-preview" width="20" height="20" aria-label="Preview of your baby"></canvas>
+        <div class="mirror-stage">
+          <canvas
+            id="home-preview"
+            width="20"
+            height="20"
+            aria-label="Preview of your baby"
+          ></canvas>
+        </div>
         <form id="home-form" novalidate>
           <label for="home-name">Name (optional)</label>
-          <input id="home-name" type="text" autocomplete="off" />
-          <div id="home-options"></div>
-          <button type="submit" class="primary">Save</button>
+          <input id="home-name" type="text" autocomplete="off" placeholder="e.g. Tank" />
+          <div class="panel-tabs" role="tablist" aria-label="What to change">
+            <button
+              type="button"
+              role="tab"
+              id="home-tab-body"
+              aria-controls="home-page-body"
+              aria-selected="true"
+            >
+              Body
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="home-tab-outfit"
+              aria-controls="home-page-outfit"
+              aria-selected="false"
+            >
+              Outfit
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="home-tab-pet"
+              aria-controls="home-page-pet"
+              aria-selected="false"
+            >
+              Pet
+            </button>
+          </div>
+          <div id="home-page-body" role="tabpanel" aria-labelledby="home-tab-body"></div>
+          <div id="home-page-outfit" role="tabpanel" aria-labelledby="home-tab-outfit" hidden></div>
+          <div id="home-page-pet" role="tabpanel" aria-labelledby="home-tab-pet" hidden></div>
+          <button type="submit" class="primary big-action">Save look</button>
+          <p class="hint">Saving makes this the look everywhere in the game.</p>
         </form>
         <p id="home-status" class="status" role="status"></p>
         <button type="button" id="home-close" class="secondary">Back to the home</button>
@@ -714,42 +756,43 @@
         tabindex="-1"
       >
         <h2 id="sleep-title">Bed</h2>
-        <p class="hint">
-          Your muscles grow while you sleep. Most lifters aim for 7 to 9 hours. Log how long you
-          slept last night.
-        </p>
+        <p class="hint">Muscles grow while you sleep. Most lifters aim for 7 to 9 hours.</p>
         <p id="sleep-last" class="last-time"></p>
         <form id="sleep-form" novalidate>
-          <label for="sleep-hours">Hours you slept last night</label>
-          <div class="search-row">
+          <div class="stat-row">
+            <label for="sleep-hours">Last night (hours)</label>
             <input
               id="sleep-hours"
               type="number"
               inputmode="decimal"
               step="any"
+              min="0"
+              data-step="0.5"
               aria-describedby="error-sleep"
             />
-            <button type="submit" class="primary">Save</button>
           </div>
           <p class="error" id="error-sleep" role="alert"></p>
+          <button type="submit" class="primary big-action">Save sleep</button>
         </form>
         <p id="sleep-status" class="status" role="status"></p>
         <h3>Your last 7 days</h3>
         <p id="sleep-summary" class="hint"></p>
         <ol id="sleep-chart" class="sleep-chart" aria-label="Hours slept each day"></ol>
         <form id="sleep-goal-form" novalidate>
-          <label for="sleep-goal">Sleep goal (hours a night)</label>
-          <div class="search-row">
+          <div class="stat-row">
+            <label for="sleep-goal">Goal (hours)</label>
             <input
               id="sleep-goal"
               type="number"
               inputmode="decimal"
               step="any"
+              min="0"
+              data-step="0.5"
               aria-describedby="error-sleep-goal"
             />
-            <button type="submit" class="secondary">Set goal</button>
           </div>
           <p class="error" id="error-sleep-goal" role="alert"></p>
+          <button type="submit" class="secondary">Set goal</button>
         </form>
         <button type="button" id="sleep-close" class="secondary">Back to the home</button>
       </div>
