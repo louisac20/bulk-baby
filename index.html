@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-gwTa5Xew.js"></script>
+    <script type="module" crossorigin src="./assets/index-C_c2_xLR.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Bc1BrCwS.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-m0GckqkM.css">
   </head>
   <body>
     <div id="game"></div>
@@ -109,46 +109,67 @@
         <p class="hint">Enter your stats to get your daily bulking targets.</p>
 
         <form id="scanner-form" novalidate>
-          <fieldset aria-describedby="error-sex">
-            <legend>Sex <span class="hint">(used by the calorie formula)</span></legend>
-            <label class="choice"><input type="radio" name="sex" value="male" /> Male</label>
-            <label class="choice"><input type="radio" name="sex" value="female" /> Female</label>
-          </fieldset>
+          <label for="sex">Sex <span class="hint">(used by the calorie formula)</span></label>
+          <select id="sex" name="sex" aria-describedby="error-sex">
+            <option value="">Choose one…</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
           <p class="error" id="error-sex"></p>
 
-          <label for="age">Age</label>
-          <input
-            id="age"
-            name="age"
-            type="number"
-            inputmode="numeric"
-            aria-describedby="error-age"
-          />
+          <div class="stat-row">
+            <label for="age">Age</label>
+            <input
+              id="age"
+              name="age"
+              type="number"
+              inputmode="numeric"
+              min="13"
+              data-step="1"
+              aria-describedby="error-age"
+            />
+          </div>
           <p class="error" id="error-age"></p>
 
           <fieldset aria-describedby="error-height">
-            <legend>Height</legend>
-            <div class="row">
-              <label class="unit">
-                <input name="heightFeet" type="number" inputmode="numeric" aria-label="Feet" />
-                ft
-              </label>
-              <label class="unit">
-                <input name="heightInches" type="number" inputmode="decimal" aria-label="Inches" />
-                in
-              </label>
+            <legend class="visually-hidden">Height</legend>
+            <div class="stat-row">
+              <label for="height-feet">Height (ft)</label>
+              <input
+                id="height-feet"
+                name="heightFeet"
+                type="number"
+                inputmode="numeric"
+                min="4"
+                data-step="1"
+              />
+            </div>
+            <div class="stat-row">
+              <label for="height-inches">+ Inches</label>
+              <input
+                id="height-inches"
+                name="heightInches"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                data-step="1"
+              />
             </div>
           </fieldset>
           <p class="error" id="error-height"></p>
 
-          <label for="weight">Weight (lb)</label>
-          <input
-            id="weight"
-            name="weightPounds"
-            type="number"
-            inputmode="decimal"
-            aria-describedby="error-weight"
-          />
+          <div class="stat-row">
+            <label for="weight">Weight (lb)</label>
+            <input
+              id="weight"
+              name="weightPounds"
+              type="number"
+              inputmode="decimal"
+              min="70"
+              data-step="1"
+              aria-describedby="error-weight"
+            />
+          </div>
           <p class="error" id="error-weight"></p>
 
           <label for="activity">
@@ -165,7 +186,7 @@
           </select>
           <p class="error" id="error-pace"></p>
 
-          <button type="submit" class="primary">Scan me</button>
+          <button type="submit" class="primary big-action">Scan me</button>
         </form>
 
         <section id="scanner-results" class="results" hidden aria-live="polite">
