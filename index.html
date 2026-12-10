@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-CxM6WXEb.js"></script>
+    <script type="module" crossorigin src="./assets/index-DR6oA9XP.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-q1JjSJLQ.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BL7aIttP.css">
   </head>
   <body>
     <div id="game"></div>
@@ -545,8 +545,49 @@
         tabindex="-1"
       >
         <h2 id="coach-title">Coach</h2>
-        <p class="hint">Tips from your own logs. Check back after a workout or a few meals!</p>
-        <ul id="coach-tips" class="coach-tips"></ul>
+        <div class="panel-tabs" role="tablist" aria-label="Coach">
+          <button
+            type="button"
+            role="tab"
+            id="coach-tab-tips"
+            aria-controls="coach-page-tips"
+            aria-selected="true"
+          >
+            Tips
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="coach-tab-muscles"
+            aria-controls="coach-page-muscles"
+            aria-selected="false"
+          >
+            Muscle map
+          </button>
+        </div>
+        <div id="coach-page-tips" role="tabpanel" aria-labelledby="coach-tab-tips">
+          <p class="hint">Tips from your own logs. Check back after a workout or a few meals!</p>
+          <ul id="coach-tips" class="coach-tips"></ul>
+        </div>
+        <div id="coach-page-muscles" role="tabpanel" aria-labelledby="coach-tab-muscles" hidden>
+          <p class="hint">
+            Your sets in the last 7 days. About 10 sets a week makes a muscle glow.
+          </p>
+          <div class="muscle-views">
+            <figure class="muscle-view">
+              <canvas id="muscle-front" class="muscle-canvas" role="img"></canvas>
+              <figcaption>Front</figcaption>
+            </figure>
+            <figure class="muscle-view">
+              <canvas id="muscle-back" class="muscle-canvas" role="img"></canvas>
+              <figcaption>Back</figcaption>
+            </figure>
+          </div>
+          <p id="muscle-empty" class="hint" hidden>
+            No sets in the last 7 days yet. Log some at any station and watch the muscles light up!
+          </p>
+          <ul id="muscle-legend" class="muscle-legend"></ul>
+        </div>
         <button type="button" id="coach-close" class="secondary">Back to the gym</button>
       </div>
     </div>
