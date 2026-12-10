@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-CUx1HrRL.js"></script>
+    <script type="module" crossorigin src="./assets/index-CxM6WXEb.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-FTK6_ml7.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-q1JjSJLQ.css">
   </head>
   <body>
     <div id="game"></div>
@@ -429,6 +429,7 @@
         <section id="plan-today" aria-labelledby="plan-day-title" hidden>
           <h3 id="plan-day-title"></h3>
           <div id="plan-bar" class="bar" aria-hidden="true"><div class="bar-fill"></div></div>
+          <button type="button" id="plan-guided" class="primary big-action"></button>
           <p class="hint">Each one ticks off when you log it at its station.</p>
           <ul id="plan-list" class="plan-list"></ul>
           <p id="plan-progress" class="status" role="status"></p>
@@ -1164,6 +1165,16 @@
         <h2 id="gym-title">Gym</h2>
         <div id="gym-day"></div>
 
+        <section id="guided-box" class="guided-box" aria-labelledby="guided-step" hidden>
+          <p id="guided-step" class="guided-step"></p>
+          <p id="guided-name" class="guided-name"></p>
+          <div id="guided-pips" class="guided-pips" aria-hidden="true"></div>
+          <p id="guided-note" class="hint"></p>
+          <button type="button" id="guided-set" class="primary big-action"></button>
+          <button type="button" id="guided-go" class="primary big-action"></button>
+          <button type="button" id="guided-end" class="secondary small">End guided workout</button>
+        </section>
+
         <form id="workout-form" novalidate>
           <div id="exercise-choice">
             <label for="exercise">Exercise</label>
@@ -1270,7 +1281,7 @@
           </fieldset>
           <p class="error" id="error-workout"></p>
 
-          <button type="submit" class="primary big-action">Log it</button>
+          <button type="submit" id="workout-submit" class="primary big-action">Log it</button>
         </form>
 
         <p id="gym-status" class="status" role="status"></p>
