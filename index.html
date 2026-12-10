@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-C_c2_xLR.js"></script>
+    <script type="module" crossorigin src="./assets/index-C7dh_777.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-m0GckqkM.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CK9hpKGs.css">
   </head>
   <body>
     <div id="game"></div>
@@ -496,69 +496,137 @@
         tabindex="-1"
       >
         <h2 id="scale-title">Scale</h2>
-        <p class="hint">
-          Weigh yourself and enter it here, ideally at the same time each day, like first thing in
-          the morning. Your daily targets update to match, and your weight goes on the progress
-          monitor.
-        </p>
-        <p id="scale-last" class="last-time"></p>
-        <p id="scale-level" class="hint"></p>
-        <div id="scale-pace" class="pace-box" hidden>
-          <p id="scale-pace-text"></p>
-          <div class="row">
-            <button type="button" id="scale-pace-accept" class="primary">Accept</button>
-            <button type="button" id="scale-pace-decline" class="secondary">Not now</button>
-          </div>
+        <div class="panel-tabs" role="tablist" aria-label="Scale">
+          <button
+            type="button"
+            role="tab"
+            id="scale-tab-weigh"
+            aria-controls="scale-page-weigh"
+            aria-selected="true"
+          >
+            Weigh-in
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="scale-tab-measure"
+            aria-controls="scale-page-measure"
+            aria-selected="false"
+          >
+            Measure
+          </button>
         </div>
-        <p id="scale-adjustment" class="hint" hidden></p>
-        <form id="scale-form" novalidate>
-          <label for="scale-weight">Today's weight (lb)</label>
-          <div class="search-row">
-            <input
-              id="scale-weight"
-              type="number"
-              inputmode="decimal"
-              step="any"
-              aria-describedby="error-scale"
-            />
-            <button type="submit" class="primary">Save</button>
-          </div>
-          <p class="error" id="error-scale" role="alert"></p>
-        </form>
-        <p id="scale-status" class="status" role="status"></p>
-        <form id="measure-form" class="measure-form" novalidate>
-          <h3>Measurements (inches)</h3>
+        <div id="scale-page-weigh" role="tabpanel" aria-labelledby="scale-tab-weigh">
           <p class="hint">
-            Measure around the widest part, about once a week. Fill in any you measured; blanks keep
-            the last size. Arms and chest growing while your waist holds steady means it's muscle.
+            Weigh yourself at the same time each day, like first thing in the morning. Your targets
+            update to match.
           </p>
-          <p id="measure-last" class="last-time"></p>
-          <div class="measure-grid">
-            <label class="stacked">
-              Arms
-              <input name="arms" type="number" inputmode="decimal" step="any" min="0" />
-            </label>
-            <label class="stacked">
-              Chest
-              <input name="chest" type="number" inputmode="decimal" step="any" min="0" />
-            </label>
-            <label class="stacked">
-              Shoulders
-              <input name="shoulders" type="number" inputmode="decimal" step="any" min="0" />
-            </label>
-            <label class="stacked">
-              Waist
-              <input name="waist" type="number" inputmode="decimal" step="any" min="0" />
-            </label>
-            <label class="stacked">
-              Thighs
-              <input name="thighs" type="number" inputmode="decimal" step="any" min="0" />
-            </label>
+          <p id="scale-last" class="last-time"></p>
+          <p id="scale-level" class="hint"></p>
+          <div id="scale-pace" class="pace-box" hidden>
+            <p id="scale-pace-text"></p>
+            <div class="row">
+              <button type="button" id="scale-pace-accept" class="primary">Accept</button>
+              <button type="button" id="scale-pace-decline" class="secondary">Not now</button>
+            </div>
           </div>
-          <button type="submit" class="primary">Save measurements</button>
-          <p class="error" id="error-measure" role="alert"></p>
-          <p id="measure-status" class="status" role="status"></p>
-        </form>
+          <p id="scale-adjustment" class="hint" hidden></p>
+          <form id="scale-form" novalidate>
+            <div class="stat-row">
+              <label for="scale-weight">Weight (lb)</label>
+              <input
+                id="scale-weight"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                min="0"
+                data-step="0.2"
+                aria-describedby="error-scale"
+              />
+            </div>
+            <p class="error" id="error-scale" role="alert"></p>
+            <button type="submit" class="primary big-action">Save weigh-in</button>
+          </form>
+          <p id="scale-status" class="status" role="status"></p>
+        </div>
+        <div id="scale-page-measure" role="tabpanel" aria-labelledby="scale-tab-measure" hidden>
+          <form id="measure-form" class="measure-form" novalidate>
+            <p class="hint">
+              Inches around the widest part, about once a week. Change the ones you measured; the
+              rest keep their last size. Arms and chest growing while your waist holds steady means
+              it's muscle.
+            </p>
+            <p id="measure-last" class="last-time"></p>
+            <div class="stat-row">
+              <label for="measure-arms">Arms</label>
+              <input
+                id="measure-arms"
+                name="arms"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                min="0"
+                data-step="0.25"
+                data-start="12"
+              />
+            </div>
+            <div class="stat-row">
+              <label for="measure-chest">Chest</label>
+              <input
+                id="measure-chest"
+                name="chest"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                min="0"
+                data-step="0.25"
+                data-start="36"
+              />
+            </div>
+            <div class="stat-row">
+              <label for="measure-shoulders">Shoulders</label>
+              <input
+                id="measure-shoulders"
+                name="shoulders"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                min="0"
+                data-step="0.25"
+                data-start="42"
+              />
+            </div>
+            <div class="stat-row">
+              <label for="measure-waist">Waist</label>
+              <input
+                id="measure-waist"
+                name="waist"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                min="0"
+                data-step="0.25"
+                data-start="30"
+              />
+            </div>
+            <div class="stat-row">
+              <label for="measure-thighs">Thighs</label>
+              <input
+                id="measure-thighs"
+                name="thighs"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                min="0"
+                data-step="0.25"
+                data-start="20"
+              />
+            </div>
+            <p class="error" id="error-measure" role="alert"></p>
+            <button type="submit" class="primary big-action">Save measurements</button>
+            <p id="measure-status" class="status" role="status"></p>
+          </form>
+        </div>
         <button type="button" id="scale-close" class="secondary">Back to the lab</button>
       </div>
     </div>
