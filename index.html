@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-BYyjMQiK.js"></script>
+    <script type="module" crossorigin src="./assets/index-DZNieLTL.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DcUWAI0a.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Dh4FVkHb.css">
   </head>
   <body>
     <div id="game"></div>
@@ -213,6 +213,61 @@
         <p id="progress-empty" class="hint" hidden></p>
         <div id="progress-charts"></div>
         <button type="button" id="progress-close" class="secondary">Back to the lab</button>
+      </div>
+    </div>
+
+    <div id="calendar-overlay" class="overlay" hidden>
+      <div
+        id="calendar-panel"
+        class="panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="calendar-title"
+        tabindex="-1"
+      >
+        <h2 id="calendar-title">Bulk Calendar</h2>
+        <p class="hint">
+          Each day is colored by your calories, and 💪 means you lifted. Tap a day.
+        </p>
+        <div class="day-switcher" role="group" aria-label="Month">
+          <button
+            type="button"
+            id="calendar-back"
+            class="secondary small"
+            aria-label="Earlier month"
+          >
+            ◀
+          </button>
+          <span id="calendar-month" class="day-switcher-label" aria-live="polite"></span>
+          <button
+            type="button"
+            id="calendar-forward"
+            class="secondary small"
+            aria-label="Later month"
+          >
+            ▶
+          </button>
+        </div>
+        <p id="calendar-summary" class="hint"></p>
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span
+          ><span>Sat</span><span>Sun</span>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+        <ul class="calendar-legend" aria-label="What the colors mean">
+          <li><span class="calendar-swatch hit"></span>Hit target</li>
+          <li><span class="calendar-swatch close"></span>Close (90%+)</li>
+          <li><span class="calendar-swatch short"></span>Short</li>
+          <li><span class="calendar-swatch empty"></span>Nothing logged</li>
+        </ul>
+        <p id="calendar-no-scan" class="hint" hidden>
+          Scan yourself at the Lab scanner to color days by your calorie target.
+        </p>
+        <section aria-labelledby="calendar-day-title">
+          <h3 id="calendar-day-title"></h3>
+          <ul id="calendar-day-details" class="calendar-details"></ul>
+        </section>
+        <button type="button" id="calendar-close" class="secondary">Back to the lab</button>
       </div>
     </div>
 
