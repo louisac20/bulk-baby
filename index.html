@@ -18,11 +18,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-BDWjE3dF.js"></script>
+    <script type="module" crossorigin src="./assets/index-C1kCxl3J.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/phaser-CmOm-Ik1.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-Cay07gWN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DW9Muqcu.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CqPypkrp.css">
   </head>
   <body>
     <div id="game"></div>
@@ -240,6 +240,15 @@
         </p>
         <p id="progress-empty" class="hint" hidden></p>
         <div id="progress-charts" role="tabpanel" aria-label="Your progress"></div>
+        <section class="backup-card" aria-labelledby="backup-title">
+          <h3 id="backup-title">Back up my data</h3>
+          <p class="hint">
+            Every log from this device as a spreadsheet, one tab each, to keep or open in Excel or
+            Google Sheets.
+          </p>
+          <button type="button" id="backup-download" class="primary">⬇️ Download my data</button>
+          <p id="backup-status" class="status" role="status"></p>
+        </section>
         <button type="button" id="progress-close" class="secondary">Back to the lab</button>
       </div>
     </div>
